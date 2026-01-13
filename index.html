@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jesus og Evangeliene - KRLE 9. trinn</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e67e22;
+            --light: #ecf0f1;
+            --success: #27ae60;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background-color: #f0f2f5; 
+        }
+
+        header { 
+            background: var(--primary); 
+            color: white; 
+            padding: 2.5rem 1rem; 
+            text-align: center; 
+            border-radius: 15px; 
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .section { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            margin-bottom: 25px; 
+        }
+
+        h2 { color: var(--secondary); border-bottom: 2px solid var(--light); padding-bottom: 10px; margin-top: 0; }
+        
+        .evangelie-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 15px; 
+            margin-top: 15px;
+        }
+
+        .evangelie-box {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            border-top: 4px solid var(--secondary);
+        }
+
+        /* Quiz Styling */
+        #quiz-container {
+            background: #fff;
+            border: 2px solid var(--secondary);
+        }
+
+        .question { font-weight: bold; margin-bottom: 15px; font-size: 1.1rem; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: left;
+        }
+        .option-btn:hover { background: #e8f4fd; border-color: var(--secondary); }
+        
+        #result-area { margin-top: 20px; font-weight: bold; padding: 15px; display: none; border-radius: 6px; }
+
+        footer { text-align: center; font-size: 0.9rem; color: #7f8c8d; margin-top: 40px; padding-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Jesus og Evangeliene</h1>
+    <p>Interaktiv oppsummering for ungdomsskolen</p>
+</header>
+
+<div class="section">
+    <h2>1. Bakgrunn og Historie</h2>
+    <p>Jesus ble født i en tid da det jødiske folket var underlagt Romerriket. Han vokste opp i Nasaret og begynte sin offentlige virksomhet da han var rundt 30 år gammel.</p>
+    <ul>
+        <li><strong>Det dobbelte kjærlighetsbudet:</strong> Å elske Gud og å elske sin neste som seg selv.</li>
+        <li><strong>Lignelser:</strong> Jesus brukte ofte bildefortellinger fra hverdagen for å forklare kompliserte religiøse sannheter.</li>
+        <li><strong>Soning:</strong> I kristen tro døde Jesus for menneskenes synder for å gjenopprette forholdet til Gud.</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>2. De fire evangeliene</h2>
+    <p>Hvert evangelium gir sitt eget perspektiv på hvem Jesus var:</p>
+    <div class="evangelie-grid">
+        <div class="evangelie-box">
+            <strong>Matteus</strong><br>
+            Fokuserer på Jesus som den nye Moses og oppfyllelsen av Gamle Testamentet.
+        </div>
+        <div class="evangelie-box">
+            <strong>Markus</strong><br>
+            Det eldste evangeliet. Hurtig tempo, fokuserer mer på Jesu handlinger enn taler.
+        </div>
+        <div class="evangelie-box">
+            <strong>Lukas</strong><br>
+            "Legen Lukas". Opptatt av sosial rettferdighet, kvinner, fattige og utstøtte.
+        </div>
+        <div class="evangelie-box">
+            <strong>Johannes</strong><br>
+            Skiller seg ut. Inneholder dype filosofiske samtaler og "Jeg er"-ordene.
+        </div>
+    </div>
+</div>
+
+<div class="section" id="quiz-container">
+    <h2>⚡ Sjekk hva du husker!</h2>
+    <div id="quiz-content">
+        <div class="question" id="q-text">Hva betyr ordet "evangelium"?</div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(0)">En lang reise</button>
+            <button class="option-btn" onclick="checkAnswer(1)">Et godt budskap</button>
+            <button class="option-btn" onclick="checkAnswer(2)">Lovens bokbok</button>
+        </div>
+    </div>
+    <div id="result-area"></div>
+</div>
+
+<footer>
+    <p>&copy; 2024 KRLE-ressurs | Tilpasset læreplanen for 9. trinn</p>
+</footer>
+
+<script>
+    const questions = [
+        {
+            q: "Hva betyr ordet 'evangelium'?",
+            a: ["En lang reise", "Et godt budskap", "Lovens bok"],
+            correct: 1
+        },
+        {
+            q: "Hvilket evangelium regnes som det eldste?",
+            a: ["Matteus", "Lukas", "Markus"],
+            correct: 2
+        },
+        {
+            q: "Hva markerer kristne på skjærtorsdag i påsken?",
+            a: ["Jesu dåp", "Det siste måltidet/nattverden", "Oppstandelsen"],
+            correct: 1
+        }
+    ];
+
+    let currentQ = 0;
+
+    function checkAnswer(index) {
+        const resultArea = document.getElementById('result-area');
+        if (index === questions[currentQ].correct) {
+            resultArea.innerHTML = "Riktig! Bra jobba. 🎉";
+            resultArea.style.display = "block";
+            resultArea.style.backgroundColor = "#d4edda";
+            resultArea.style.color = "#155724";
+            
+            setTimeout(() => {
+                currentQ++;
+                if (currentQ < questions.length) {
+                    updateQuiz();
+                } else {
+                    document.getElementById('quiz-content').innerHTML = "<h3>Quiz ferdig! Du er en ekspert på evangeliene. 🌟</h3>";
+                }
+            }, 1500);
+        } else {
+            resultArea.innerHTML = "Ikke helt riktig, prøv igjen! 🤔";
+            resultArea.style.display = "block";
+            resultArea.style.backgroundColor = "#f8d7da";
+            resultArea.style.color = "#721c24";
+        }
+    }
+
+    function updateQuiz() {
+        document.getElementById('q-text').innerText = questions[currentQ].q;
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach((btn, i) => {
+            btn.innerText = questions[currentQ].a[i];
+        });
+        document.getElementById('result-area').style.display = "none";
+    }
+</script>
+
+</body>
+</html>
